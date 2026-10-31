@@ -1,12 +1,9 @@
 // app/blog/page.tsx
-import { getAllPosts, getPostBySlug } from '@/lib/get-posts';
+import { getAllPostsData } from '@/lib/get-posts';
 import Link from 'next/link';
 
 export default function BlogIndex() {
-  const slugs = getAllPosts();
-  
-  const posts = slugs.map((slug) => {
-    const { data } = getPostBySlug(slug);
+  const posts = getAllPostsData().map(({ slug, data }) => {
     return { 
       slug, 
       title: data.title || slug.replace(/-/g, ' '), 

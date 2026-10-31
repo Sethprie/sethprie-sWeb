@@ -1,21 +1,14 @@
 import Link from 'next/link';
-import { getAllPosts, getPostBySlug } from '@/lib/get-posts';
+import { getAllPostsData } from '@/lib/get-posts';
 
 export default function BlogPreview() {
-  const slugs = getAllPosts();
-  
-  // Get the 3 most recent posts
-  const posts = slugs
-    .map((slug) => {
-      const { data } = getPostBySlug(slug);
-      return { 
-        slug, 
-        title: data.title || slug.replace(/-/g, ' '), 
-        date: data.date || 'Sin fecha',
-        description: data.description || "Haz clic para leer la entrada completa..."
-      };
-    })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  const posts = getAllPostsData()
+    .map(({ slug, data }) => ({
+      slug,
+      title: data.title || slug.replace(/-/g, ' '),
+      date: data.date || 'Sin fecha',
+      description: data.description || "Haz clic para leer la entrada completa..."
+    }))
     .slice(0, 3);
 
   return (

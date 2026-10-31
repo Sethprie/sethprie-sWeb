@@ -80,7 +80,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
           {/* Sección de comentarios discreta */}
           <footer className="mt-20 pt-10 border-t border-white/10">
-            <DisqusComments slug={slug} title={data.title} />
+            <DisqusComments key={slug} slug={slug} title={data.title} />
           </footer>
         </article>
       </main>

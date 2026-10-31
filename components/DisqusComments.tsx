@@ -14,7 +14,7 @@ export default function DisqusComments({ slug, title }: { slug: string, title: s
       <DiscussionEmbed
         shortname="sethprie"
         config={{
-          url: typeof window !== 'undefined' ? window.location.href : '',
+          url: `https://sethprie.com/blog/${slug}`,
           identifier: slug,
           title: title,
           language: 'es_ES',
