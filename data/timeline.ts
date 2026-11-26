@@ -1,5 +1,13 @@
 export const timeline = [
     {
+      year: "Julio 2026",
+      title: "Juntos: Game Jam para Venezuela — Mi primera game jam",
+      descriptions: [
+        "Participé en mi primera game jam: Juntos, una jam benéfica de 48 horas organizada por Global Game Jam junto a World Food Program USA para apoyar a los afectados por el terremoto en Venezuela.",
+        "Formé parte de dos equipos a la vez. En Searching For Her (Godot) me encargué del modelado 3D; en Let's Save Marco! (Unreal Engine) hice modelado 3D, diseño de juego y, en la recta final, programación. Ambos juegos se entregaron a tiempo y están publicados en itch.io."
+      ],
+    },
+    {
       year: "Diciembre 2025",
       title: "Técnico Superior Universitario en Informática",
       descriptions: [
@@ -7,7 +15,7 @@ export const timeline = [
       ],
     },
     {
-      year: "Obtubre 2025",
+      year: "Octubre 2025",
       title: "Eventtually — Desarrollador Full Stack y Líder de Proyecto",
       descriptions: [
         "Me incorporé a Eventtually, donde asumí el liderazgo del desarrollo inicial de una aplicación móvil para la gestión de eventos. Implementé la interfaz con React Native y el backend con ASP.NET, utilizando MariaDB como sistema de persistencia.",
