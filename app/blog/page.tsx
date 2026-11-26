@@ -1,6 +1,13 @@
 // app/blog/page.tsx
 import { getAllPostsData } from '@/lib/get-posts';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Blog',
+  description: 'Entradas del blog de Sethprie sobre desarrollo de videojuegos indie, programación y creación de contenido.',
+  alternates: { canonical: '/blog' },
+};
 
 export default function BlogIndex() {
   const posts = getAllPostsData().map(({ slug, data }) => {

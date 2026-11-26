@@ -56,9 +56,6 @@ export const metadata: Metadata = {
   verification: {
     google: "bllGUWYStOwlVcPhMGAGnOCKIKACXYOJiprnjRMwWYE",
   },
-  alternates: {
-    canonical: "https://sethprie.com/",
-  },
   openGraph: {
     title: "Sethprie",
     description: "Soy Sethprie, desarrollador de videojuegos indie independiente y creador digital. Creador de Ritual Gaslight.",
