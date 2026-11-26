@@ -12,7 +12,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
     <button
       type="button"
       onClick={onOpen}
-      className="group flex flex-col text-left rounded-2xl overflow-hidden border border-foreground/10 bg-background shadow-sm transition hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group flex cursor-pointer flex-col text-left rounded-2xl overflow-hidden border border-foreground/10 bg-background shadow-sm transition hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       aria-haspopup="dialog"
     >
       <div className="relative h-48 w-full overflow-hidden bg-foreground/5">
@@ -64,7 +64,10 @@ export default function ProjectsSection() {
   const [openId, setOpenId] = useState<string | null>(null)
 
   const current = categories.find((c) => c.id === category)!
-  const visible = projects.filter((p) => p.category === category)
+  // En cada pestaña van primero los proyectos cuya categoría principal es esa.
+  const visible = projects
+    .filter((p) => p.categories.includes(category))
+    .sort((a, b) => Number(a.categories[0] !== category) - Number(b.categories[0] !== category))
   const openProject = projects.find((p) => p.id === openId) ?? null
 
   return (
@@ -84,7 +87,7 @@ export default function ProjectsSection() {
         >
           {categories.map((c) => {
             const active = c.id === category
-            const count = projects.filter((p) => p.category === c.id).length
+            const count = projects.filter((p) => p.categories.includes(c.id)).length
             return (
               <button
                 key={c.id}
@@ -94,7 +97,7 @@ export default function ProjectsSection() {
                 aria-selected={active}
                 aria-controls="projects-panel"
                 onClick={() => setCategory(c.id)}
-                className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+                className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-medium transition ${
                   active
                     ? "bg-accent text-accent-foreground"
                     : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"

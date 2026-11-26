@@ -1,7 +1,7 @@
 // Proyectos del portafolio. Cada uno se abre en un modal con galería y detalles.
 // Las imágenes locales viven en /public; las de itch.io se enlazan desde img.itch.zone.
 
-export type ProjectCategory = "games" | "web" | "systems" | "3d"
+export type ProjectCategory = "games" | "software" | "3d"
 
 export interface ProjectImage {
   src: string
@@ -16,7 +16,8 @@ export interface ProjectLink {
 export interface Project {
   id: string
   title: string
-  category: ProjectCategory
+  /** Categorías donde aparece; la primera es la principal. */
+  categories: ProjectCategory[]
   /** Una línea para la tarjeta. */
   tagline: string
   /** Año o periodo, p. ej. "2026" o "Julio 2026". */
@@ -40,8 +41,7 @@ export interface Project {
 
 export const categories: { id: ProjectCategory; label: string; subtitle: string }[] = [
   { id: "games", label: "Videojuegos", subtitle: "Juegos propios y de game jams" },
-  { id: "web", label: "Web", subtitle: "Sitios y aplicaciones web" },
-  { id: "systems", label: "Móvil y sistemas", subtitle: "Apps móviles, SaaS y backend" },
+  { id: "software", label: "Web, móvil y sistemas", subtitle: "Sitios web, apps móviles, SaaS y backend" },
   { id: "3d", label: "3D", subtitle: "Modelado, renders y animación" },
 ]
 
@@ -50,7 +50,7 @@ export const projects: Project[] = [
   {
     id: "lets-save-marco",
     title: "Let's Save Marco!",
-    category: "games",
+    categories: ["games"],
     tagline: "Acción cooperativa dentro del cuerpo humano, hecha en 48 horas en una game jam.",
     date: "Julio 2026",
     role: "Programación, modelado 3D y diseño de juego",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
   {
     id: "searching-for-her",
     title: "Searching For Her",
-    category: "games",
+    categories: ["games"],
     tagline: "Aventura de sigilo y puzles en la que debes evitar fantasmas para encontrar a tu hermana.",
     date: "Julio 2026",
     role: "Modelado 3D",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     id: "the-awakening-of-the-vast",
     title: "The Awakening of the Vast",
-    category: "games",
+    categories: ["games", "3d"],
     tagline: "JRPG de combate por turnos en Unreal Engine, con un alcance medido desde el principio.",
     status: "En desarrollo",
     role: "Desarrollo completo (proyecto personal)",
@@ -136,130 +136,11 @@ export const projects: Project[] = [
     links: [{ label: "Leer la historia del proyecto", href: "/blog/segundo-post" }],
   },
 
-  /* ===== WEB ===== */
-  {
-    id: "uneti-estudiantil",
-    title: "UNETI Estudiantil",
-    category: "web",
-    tagline: "Web open source hecha por y para estudiantes de la UNETI: guías, noticias y recursos.",
-    date: "2026",
-    role: "Creador y mantenedor del proyecto",
-    description: [
-      "Proyecto de código abierto que reúne guías, noticias y recursos para estudiantes de la UNETI (Universidad Nacional Experimental de las Telecomunicaciones e Informática). Pensado para que cualquier estudiante pueda contribuir escribiendo una guía en Markdown, sin tocar código.",
-      "Lo creé para ordenar en un solo lugar lo que a un estudiante nuevo le habría gustado saber desde el primer día: trámites, campus virtual, cómo organizar el semestre, citas en APA o una introducción a Git y GitHub.",
-    ],
-    highlights: [
-      "Sitio estático con Astro: rápido, accesible y alojable sin coste.",
-      "Colecciones de contenido tipadas (guías y noticias), etiquetas, RSS y sitemap con fecha de última modificación por artículo.",
-      "Modo claro y oscuro, SEO técnico (canonical, Open Graph, datos estructurados) y página 404 sin indexar.",
-      "Despliegue continuo en Vercel con GitHub Actions: solo publica los pushes del mantenedor; los PR de forks no acceden a secretos.",
-      "Guía de contribución y plantillas para que otros estudiantes publiquen contenido.",
-    ],
-    tech: ["Astro", "TypeScript", "Markdown", "GitHub Actions", "Vercel"],
-    images: [
-      { src: "/projects/uneti/home.png", alt: "Portada de UNETI Estudiantil" },
-      { src: "/projects/uneti/home-sections.png", alt: "Sección de canales oficiales de UNETI Estudiantil" },
-      { src: "/projects/uneti/guia.png", alt: "Guía de introducción a Git y GitHub en UNETI Estudiantil" },
-      { src: "/projects/uneti/og.png", alt: "Imagen para redes de UNETI Estudiantil" },
-    ],
-    links: [
-      { label: "Ver la web", href: "https://uneti-web.vercel.app/" },
-      { label: "Repositorio", href: "https://github.com/Sethprie/uneti-web" },
-    ],
-  },
-  {
-    id: "sysmarch",
-    title: "Sysmarch",
-    category: "web",
-    tagline: "Web bilingüe de mi marca de desarrollo web y sistemas.",
-    date: "2026",
-    role: "Desarrollo y diseño",
-    description: [
-      "Sitio de Sysmarch, la marca con la que ofrezco desarrollo web y de sistemas junto a otros desarrolladores.",
-      "Es una landing bilingüe (inglés como idioma principal y español en /es) con servicios, tecnologías, equipo y planes de precios.",
-    ],
-    highlights: [
-      "Internacionalización con dos layouts raíz (lang correcto por idioma), hreflang y sitemap con alternativas por idioma.",
-      "SEO técnico: canonical por página, Open Graph e imágenes generadas en el build, datos estructurados de Organization.",
-      "Sitio 100 % estático en Next.js, desplegado en Vercel.",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
-    images: [{ src: "/projects/sysmarch/home.png", alt: "Portada de Sysmarch" }],
-    links: [{ label: "Ver la web", href: "https://sysmarch.com/" }],
-    privateRepo: true,
-  },
-  {
-    id: "web-personal",
-    title: "Mi web personal",
-    category: "web",
-    tagline: "Portafolio y blog personal.",
-    role: "Desarrollo y diseño",
-    description: [
-      "Este mismo sitio: mi portafolio, blog y página de contenido, con una estética oscura propia.",
-    ],
-    highlights: [
-      "Blog en MDX con comentarios.",
-      "Portafolio con proyectos por categoría y fichas de detalle.",
-      "Metadatos y canonical por página para SEO.",
-    ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX"],
-    images: [{ src: "/ss_sethprie.png", alt: "Captura de la web de Sethprie" }],
-    links: [
-      { label: "Ver la web", href: "https://sethprie.com/" },
-      { label: "Repositorio", href: "https://github.com/Sethprie/sethprie-sWeb" },
-    ],
-  },
-  {
-    id: "el-club-de-las-pizzas",
-    title: "El Club de las Pizzas",
-    category: "web",
-    tagline: "Web con menú para una pizzería.",
-    role: "Desarrollo web (cliente)",
-    description: ["Web para la pizzería El Club de las Pizzas, con su menú y datos de contacto."],
-    highlights: ["Diseño responsive pensado para móvil.", "Desplegada en Vercel con dominio propio."],
-    tech: ["Next.js", "React", "Tailwind CSS"],
-    images: [{ src: "/ss_el-club-de-las-pizzas.png", alt: "Captura de la web de El Club de las Pizzas" }],
-    links: [
-      { label: "Ver la web", href: "https://clubpizzas.sysmarch.com/" },
-      { label: "Repositorio", href: "https://github.com/Sethprie/el-club-de-las-pizzas" },
-    ],
-  },
-  {
-    id: "ebos-corporation",
-    title: "Ebos Corporation",
-    category: "web",
-    tagline: "Landing page para un estudio de arte y producción audiovisual.",
-    role: "Desarrollo web (cliente)",
-    description: ["Landing page para Ebos Corporation."],
-    highlights: ["Landing responsive en Next.js.", "Desplegada en Vercel."],
-    tech: ["Next.js", "Tailwind CSS"],
-    images: [{ src: "/ss_ebos-corporation.png", alt: "Captura de la landing de Ebos Corporation" }],
-    links: [
-      { label: "Ver la web", href: "https://ebos-corporation.vercel.app/" },
-      { label: "Repositorio", href: "https://github.com/Sethprie/EbosCorporation" },
-    ],
-  },
-  {
-    id: "apex-international-elite",
-    title: "Apex International Elite",
-    category: "web",
-    tagline: "Landing page corporativa.",
-    role: "Desarrollo web (cliente)",
-    description: ["Landing page para Apex International Elite."],
-    highlights: ["Landing responsive en Next.js.", "Desplegada en Vercel."],
-    tech: ["Next.js", "Tailwind CSS"],
-    images: [{ src: "/ss_apex-international-elite.png", alt: "Captura de la landing de Apex International Elite" }],
-    links: [
-      { label: "Ver la web", href: "https://apex-international-elite.vercel.app/" },
-      { label: "Repositorio", href: "https://github.com/Sethprie/Apex-International-Elite" },
-    ],
-  },
-
-  /* ===== MÓVIL Y SISTEMAS ===== */
+  /* ===== WEB, MÓVIL Y SISTEMAS: productos propios primero ===== */
   {
     id: "scholenia",
     title: "Scholenia",
-    category: "systems",
+    categories: ["software"],
     tagline: "SaaS multimoneda de gestión de pagos para colegios y liceos en Venezuela.",
     date: "2026",
     status: "En desarrollo",
@@ -289,7 +170,7 @@ export const projects: Project[] = [
   {
     id: "scala",
     title: "Scala",
-    category: "systems",
+    categories: ["software"],
     tagline: "App de recetas para cocineros que recalcula los ingredientes según lo que tienes.",
     date: "2026",
     status: "Próximamente en Google Play",
@@ -317,11 +198,129 @@ export const projects: Project[] = [
     privateRepo: true,
   },
 
+  {
+    id: "uneti-estudiantil",
+    title: "UNETI Estudiantil",
+    categories: ["software"],
+    tagline: "Web open source hecha por y para estudiantes de la UNETI: guías, noticias y recursos.",
+    date: "2026",
+    role: "Creador y mantenedor del proyecto",
+    description: [
+      "Proyecto de código abierto que reúne guías, noticias y recursos para estudiantes de la UNETI (Universidad Nacional Experimental de las Telecomunicaciones e Informática). Pensado para que cualquier estudiante pueda contribuir escribiendo una guía en Markdown, sin tocar código.",
+      "Lo creé para ordenar en un solo lugar lo que a un estudiante nuevo le habría gustado saber desde el primer día: trámites, campus virtual, cómo organizar el semestre, citas en APA o una introducción a Git y GitHub.",
+    ],
+    highlights: [
+      "Sitio estático con Astro: rápido, accesible y alojable sin coste.",
+      "Colecciones de contenido tipadas (guías y noticias), etiquetas, RSS y sitemap con fecha de última modificación por artículo.",
+      "Modo claro y oscuro, SEO técnico (canonical, Open Graph, datos estructurados) y página 404 sin indexar.",
+      "Despliegue continuo en Vercel con GitHub Actions: solo publica los pushes del mantenedor; los PR de forks no acceden a secretos.",
+      "Guía de contribución y plantillas para que otros estudiantes publiquen contenido.",
+    ],
+    tech: ["Astro", "TypeScript", "Markdown", "GitHub Actions", "Vercel"],
+    images: [
+      { src: "/projects/uneti/home.png", alt: "Portada de UNETI Estudiantil" },
+      { src: "/projects/uneti/home-sections.png", alt: "Sección de canales oficiales de UNETI Estudiantil" },
+      { src: "/projects/uneti/guia.png", alt: "Guía de introducción a Git y GitHub en UNETI Estudiantil" },
+      { src: "/projects/uneti/og.png", alt: "Imagen para redes de UNETI Estudiantil" },
+    ],
+    links: [
+      { label: "Ver la web", href: "https://uneti-web.vercel.app/" },
+      { label: "Repositorio", href: "https://github.com/Sethprie/uneti-web" },
+    ],
+  },
+  {
+    id: "sysmarch",
+    title: "Sysmarch",
+    categories: ["software"],
+    tagline: "Web bilingüe de mi marca de desarrollo web y sistemas.",
+    date: "2026",
+    role: "Desarrollo y diseño",
+    description: [
+      "Sitio de Sysmarch, la marca con la que ofrezco desarrollo web y de sistemas junto a otros desarrolladores.",
+      "Es una landing bilingüe (inglés como idioma principal y español en /es) con servicios, tecnologías, equipo y planes de precios.",
+    ],
+    highlights: [
+      "Internacionalización con dos layouts raíz (lang correcto por idioma), hreflang y sitemap con alternativas por idioma.",
+      "SEO técnico: canonical por página, Open Graph e imágenes generadas en el build, datos estructurados de Organization.",
+      "Sitio 100 % estático en Next.js, desplegado en Vercel.",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    images: [{ src: "/projects/sysmarch/home.png", alt: "Portada de Sysmarch" }],
+    links: [{ label: "Ver la web", href: "https://sysmarch.com/" }],
+    privateRepo: true,
+  },
+  {
+    id: "web-personal",
+    title: "Mi web personal",
+    categories: ["software"],
+    tagline: "Portafolio y blog personal.",
+    role: "Desarrollo y diseño",
+    description: [
+      "Este mismo sitio: mi portafolio, blog y página de contenido, con una estética oscura propia.",
+    ],
+    highlights: [
+      "Blog en MDX con comentarios.",
+      "Portafolio con proyectos por categoría y fichas de detalle.",
+      "Metadatos y canonical por página para SEO.",
+    ],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX"],
+    images: [{ src: "/ss_sethprie.png", alt: "Captura de la web de Sethprie" }],
+    links: [
+      { label: "Ver la web", href: "https://sethprie.com/" },
+      { label: "Repositorio", href: "https://github.com/Sethprie/sethprie-sWeb" },
+    ],
+  },
+  {
+    id: "el-club-de-las-pizzas",
+    title: "El Club de las Pizzas",
+    categories: ["software"],
+    tagline: "Web con menú para una pizzería.",
+    role: "Desarrollo web (cliente)",
+    description: ["Web para la pizzería El Club de las Pizzas, con su menú y datos de contacto."],
+    highlights: ["Diseño responsive pensado para móvil.", "Desplegada en Vercel con dominio propio."],
+    tech: ["Next.js", "React", "Tailwind CSS"],
+    images: [{ src: "/ss_el-club-de-las-pizzas.png", alt: "Captura de la web de El Club de las Pizzas" }],
+    links: [
+      { label: "Ver la web", href: "https://clubpizzas.sysmarch.com/" },
+      { label: "Repositorio", href: "https://github.com/Sethprie/el-club-de-las-pizzas" },
+    ],
+  },
+  {
+    id: "ebos-corporation",
+    title: "Ebos Corporation",
+    categories: ["software"],
+    tagline: "Landing page para un estudio de arte y producción audiovisual.",
+    role: "Desarrollo web (cliente)",
+    description: ["Landing page para Ebos Corporation."],
+    highlights: ["Landing responsive en Next.js.", "Desplegada en Vercel."],
+    tech: ["Next.js", "Tailwind CSS"],
+    images: [{ src: "/ss_ebos-corporation.png", alt: "Captura de la landing de Ebos Corporation" }],
+    links: [
+      { label: "Ver la web", href: "https://ebos-corporation.vercel.app/" },
+      { label: "Repositorio", href: "https://github.com/Sethprie/EbosCorporation" },
+    ],
+  },
+  {
+    id: "apex-international-elite",
+    title: "Apex International Elite",
+    categories: ["software"],
+    tagline: "Landing page corporativa.",
+    role: "Desarrollo web (cliente)",
+    description: ["Landing page para Apex International Elite."],
+    highlights: ["Landing responsive en Next.js.", "Desplegada en Vercel."],
+    tech: ["Next.js", "Tailwind CSS"],
+    images: [{ src: "/ss_apex-international-elite.png", alt: "Captura de la landing de Apex International Elite" }],
+    links: [
+      { label: "Ver la web", href: "https://apex-international-elite.vercel.app/" },
+      { label: "Repositorio", href: "https://github.com/Sethprie/Apex-International-Elite" },
+    ],
+  },
+
   /* ===== 3D ===== */
   {
     id: "duo-render",
     title: "Duolingo Character Render",
-    category: "3d",
+    categories: ["3d"],
     tagline: "Modelado y render de personaje en Blender.",
     role: "Modelado, materiales y render",
     description: ["Recreación en 3D del personaje de Duolingo, modelada y renderizada en Blender."],
@@ -332,7 +331,7 @@ export const projects: Project[] = [
   {
     id: "alien-animation",
     title: "Animación 3D",
-    category: "3d",
+    categories: ["3d"],
     tagline: "Animación de personaje en Blender.",
     role: "Modelado y animación",
     description: ["Animación de un personaje 3D realizada en Blender."],
@@ -343,7 +342,7 @@ export const projects: Project[] = [
   {
     id: "truck-scene",
     title: "Escena 3D",
-    category: "3d",
+    categories: ["3d"],
     tagline: "Escena con vehículo modelada en Blender.",
     role: "Modelado, materiales y render",
     description: ["Escena 3D con un vehículo, modelada e iluminada en Blender."],

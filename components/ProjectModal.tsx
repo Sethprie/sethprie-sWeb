@@ -32,7 +32,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
           {project && (
             <>
               <Dialog.Close
-                className="absolute right-3 top-3 z-20 rounded-full bg-black/70 p-2 text-white transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="cursor-pointer absolute right-3 top-3 z-20 rounded-full bg-black/70 p-2 text-white transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label="Cerrar"
               >
                 <X className="h-5 w-5" />
@@ -59,7 +59,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                             type="button"
                             onClick={prev}
                             aria-label="Imagen anterior"
-                            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                            className="cursor-pointer absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
                           >
                             <ChevronLeft className="h-6 w-6" />
                           </button>
@@ -67,7 +67,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                             type="button"
                             onClick={next}
                             aria-label="Imagen siguiente"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                            className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
                           >
                             <ChevronRight className="h-6 w-6" />
                           </button>
@@ -89,7 +89,7 @@ export default function ProjectModal({ project, onClose }: { project: Project | 
                             onClick={() => setIndex(i)}
                             aria-label={`Ver imagen ${i + 1}: ${img.alt}`}
                             aria-current={i === index}
-                            className={`relative h-14 w-24 flex-shrink-0 overflow-hidden rounded-md border-2 transition ${
+                            className={`relative h-14 w-24 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition ${
                               i === index ? "border-accent" : "border-transparent opacity-60 hover:opacity-100"
                             }`}
                           >
